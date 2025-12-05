@@ -1,0 +1,42 @@
+# App configuration
+app:
+  replicaCount: 2
+  image:
+    repository: url-shortener
+    tag: latest
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+
+# PostgreSQL configuration
+postgres:
+  image:
+    repository: postgres
+    tag: 16-alpine
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+  storage: 1Gi
+
+# Database credentials
+secrets:
+  postgresUser: postgres
+  postgresPassword: postgres
+  databaseName: urlshortener
+
+# Environment
+config:
+  environment: dev
+
+# Service configuration
+service:
+  type: LoadBalancer
+  port: 80
